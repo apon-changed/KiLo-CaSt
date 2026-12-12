@@ -1,0 +1,59 @@
+{
+  "fast_mode": true,
+  "device": "cuda",
+  "dtype": "torch.float32",
+  "torch_version": "2.14.1+cu130",
+  "chronos_forecasting_version": "3.0.0",
+  "horizon_weeks": 4,
+  "context_length_weeks": 52,
+  "partial_weeks_excluded": [
+    "2020-12-28",
+    "2024-07-29"
+  ],
+  "seeds": [
+    11,
+    22
+  ],
+  "finetune_steps": 60,
+  "finetune_batch_size": 16,
+  "finetune_lr": 1e-05,
+  "adaptation_modes_used_stage2": [
+    "custom_bolt_finetune"
+  ],
+  "adaptation_modes_used_stage3": [
+    "custom_bolt_finetune"
+  ],
+  "bootstrap": {
+    "n_boot": 2000,
+    "block": 4,
+    "type": "paired moving-block over rolling origins"
+  },
+  "latency_protocol": "median of 5 passes over <= 10 origins after warm-up; end-to-end incl. API overhead",
+  "models_benchmarked": [
+    "Chronos2_Small",
+    "Chronos2_Base",
+    "Chronos2_Synth",
+    "ChronosBolt_Small",
+    "ChronosBolt_Base"
+  ],
+  "failed_models": [],
+  "overall_best_model": "ChronosBolt_Small",
+  "model_carried_to_pruning": "ChronosBolt_Small",
+  "model_repo_id": "amazon/chronos-bolt-small",
+  "unpruned_layers": 6,
+  "unpruned_parameters": 47718016,
+  "selected_pruned_layers": 4,
+  "selected_pruned_parameters": 41424512,
+  "parameter_reduction_percent": 13.19,
+  "selection_rule": "Smallest parameter count within 2% relative validation WAPE of the identically-adapted unpruned model AND bootstrap 95% CI upper bound of WAPE increase <= tolerance",
+  "test_tolerance_check": {
+    "Selected_Depth": 4,
+    "Unpruned_Test_WAPE": 22.289314013999846,
+    "Pruned_Test_WAPE": 21.28614469028141,
+    "Relative_Degradation_%": -4.5006738345035995,
+    "Diff_pp": -1.0031693237184316,
+    "CI95_low": -1.9327665173925639,
+    "CI95_high": 0.2548460890528537,
+    "Test_Within_2pct_Tolerance": true
+  }
+}
